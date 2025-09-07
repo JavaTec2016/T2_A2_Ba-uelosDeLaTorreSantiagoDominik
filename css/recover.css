@@ -1,0 +1,112 @@
+:root {
+      --primary-color: #4f46e5;
+      --background-color: #f9fafb;
+      --input-bg: #f3f4f6;
+      --input-border: #d1d5db;
+      --text-color: #111827;
+      --link-color: #6366f1;
+      --link-hover: #4338ca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .recovery-container {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .recovery-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 24px;
+    }
+
+    .recovery-container p {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background-color: var(--input-bg);
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    .recovery-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .recovery-btn:hover {
+      background-color: var(--link-hover);
+    }
+
+    .back-login {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-login a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-login a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .recovery-container {
+        padding: 30px 20px;
+      }
+    }

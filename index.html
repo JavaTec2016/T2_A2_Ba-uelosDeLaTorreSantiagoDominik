@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page Responsiva</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Productos | Intranet</title>
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --background-color: #f9fafb;
+      --text-color: #111827;
+      --secondary-color: #6366f1;
+      --button-hover: #4338ca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      text-align: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+      color: #4b5563;
+    }
+
+    .hero .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .hero .btn:hover {
+      background-color: var(--button-hover);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 60px 20px;
+      background-color: white;
+    }
+
+    .feature {
+      background-color: #f3f4f6;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .footer {
+      background-color: #e5e7eb;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sección principal -->
+  <section class="hero">
+    <h1>Gestión de Productos</h1>
+    <p>Bienvenido al sistema interno para empleados. Desde aquí podrás administrar, consultar y actualizar el inventario de productos en tiempo real.</p>
+
+    <div class="button-group">
+        <a href="pages/login.html" class="btn">Iniciar Sesión</a>
+        <a href="pages/registro.html" class="btn btn-secondary">Registrar Cuenta</a>
+    </div>
+  </section>
+
+  <!-- Beneficios / funcionalidades -->
+  <section class="features">
+    <div class="feature">
+      <h3>Acceso Seguro</h3>
+      <p>Solo empleados autorizados pueden ingresar y modificar la información.</p>
+    </div>
+    <div class="feature">
+      <h3>Control Total</h3>
+      <p>Administra precios, stock, productos nuevos y más desde un solo lugar.</p>
+    </div>
+    <div class="feature">
+      <h3>Interfaz Intuitiva</h3>
+      <p>Diseño claro y responsivo para una mejor experiencia desde cualquier dispositivo.</p>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    © 2025 Sistema Interno de Gestión | Solo para uso de empleados
+  </footer>
+</body>
+
+</html>

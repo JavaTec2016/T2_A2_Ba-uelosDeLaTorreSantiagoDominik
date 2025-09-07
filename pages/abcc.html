@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de control</title>
+    <link rel="stylesheet" href="../css/abcc.css">
+</head>
+<body>
+    
+    <div class="container">
+    <h1>Panel de Control - Gestión de Productos</h1>
+
+    <!-- Formulario AB (Altas y Cambios) -->
+    <div class="product-form">
+      <form id="productForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productName">Nombre del producto</label>
+            <input type="text" id="productName" name="productName" required>
+          </div>
+          <div class="form-group">
+            <label for="productPrice">Precio</label>
+            <input type="number" id="productPrice" name="productPrice" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="productStock">Stock</label>
+            <input type="number" id="productStock" name="productStock" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Producto</button>
+      </form>
+    </div>
+
+    <!-- Tabla CC (Consultas y Cambios) -->
+    <table class="product-table" id="productTable">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Productos agregados dinámicamente -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- JS mínimo para funcionalidad ABCC -->
+  <script>
+    const form = document.getElementById('productForm');
+    const tableBody = document.querySelector('#productTable tbody');
+    let editingRow = null;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = form.productName.value.trim();
+      const price = form.productPrice.value;
+      const stock = form.productStock.value;
+
+      if (editingRow) {
+        editingRow.cells[0].textContent = name;
+        editingRow.cells[1].textContent = price;
+        editingRow.cells[2].textContent = stock;
+        editingRow = null;
+      } else {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${name}</td>
+          <td>${price}</td>
+          <td>${stock}</td>
+          <td class="actions">
+            <button class="btn btn-primary btn-edit">Editar</button>
+            <button class="btn btn-danger btn-delete">Eliminar</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      }
+
+      form.reset();
+    });
+
+    tableBody.addEventListener('click', function (e) {
+      if (e.target.classList.contains('btn-delete')) {
+        const row = e.target.closest('tr');
+        row.remove();
+      }
+
+      if (e.target.classList.contains('btn-edit')) {
+        const row = e.target.closest('tr');
+        const [name, price, stock] = row.children;
+        form.productName.value = name.textContent;
+        form.productPrice.value = price.textContent;
+        form.productStock.value = stock.textContent;
+        editingRow = row;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  </script>
+
+</body>
+</html>
